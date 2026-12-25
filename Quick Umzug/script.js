@@ -1,3 +1,5 @@
+(() => {
+'use strict';
 // ------------------ MAIN APP SCRIPT ------------------
 
 // Helper selectors for shorter syntax
@@ -56,16 +58,14 @@ const dict = {
 
 // ------------------ APP STATE ------------------
 // Always start in German
-const state = {
-  lang: 'de',    // Always German by default
-  theme: localStorage.getItem('theme') || 'dark' // Default dark theme
-};
-
-// 🔥 Added: Detect system theme automatically if no manual choice saved
-if (!localStorage.getItem('theme')) {
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  state.theme = prefersDark ? 'dark' : 'light';
+function savedTheme(){
+  try { return localStorage.getItem('theme'); }
+  catch { return null; }
 }
+const state = {
+  lang: 'de',
+  theme: savedTheme() || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+};
 
 // ------------------ LANGUAGE HANDLER ------------------
 // Updates all elements with [data-i18n] using the chosen dictionary
@@ -83,7 +83,8 @@ function applyLang(lang){
 // ------------------ THEME HANDLER ------------------
 function applyTheme(theme){
   state.theme = theme;
-  localStorage.setItem('theme', theme);
+  try { if (savedTheme() !== theme) localStorage.setItem('theme', theme); }
+  catch { /* Continue without storage in private browsers. */ }
   document.documentElement.classList.toggle('light', theme === 'light');
 }
 
@@ -91,7 +92,7 @@ $$('[data-page]').forEach(s => { s.hidden = false; s.removeAttribute('hidden'); 
 
 // ------------------ SMOOTH SCROLL NAVIGATION ------------------
 function scrollToId(id){
-  const el = $(id); if(!el) return;
+  const el = document.getElementById(id.slice(1)); if(!el) return;
   const h = $('header')?.offsetHeight || 0;
   const y = el.getBoundingClientRect().top + window.scrollY - h - 6;
   window.scrollTo({ top: y, behavior: 'smooth' });
@@ -102,11 +103,12 @@ $$('.nav-links a[href^="#"]').forEach(a => {
     e.preventDefault();
     const id = a.getAttribute('href');
     scrollToId(id);
-    history.replaceState(null, '', id);
+    try { history.replaceState(null, '', id); } catch { /* Local file preview. */ }
   }, { passive: false });
 });
 
 const links = $$('.nav-links a');
+if ('IntersectionObserver' in window) {
 const io = new IntersectionObserver((ents) => {
   ents.forEach(e => {
     if(e.isIntersecting){
@@ -116,6 +118,7 @@ const io = new IntersectionObserver((ents) => {
   });
 }, { root: null, rootMargin: '-55% 0px -40% 0px', threshold: 0 });
 $$('[data-page]').forEach(sec => io.observe(sec));
+}
 
 // ------------------ BUTTON EVENTS ------------------
 $('#langBtn')?.addEventListener('click', () => applyLang(state.lang === 'en' ? 'de' : 'en'));
@@ -127,32 +130,15 @@ applyTheme(state.theme);
 applyLang('de'); // Always load German on startup
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-  if (!localStorage.getItem('theme')) {
+  if (!savedTheme()) {
     applyTheme(e.matches ? 'dark' : 'light');
   }
 });
 
 if(location.hash){ setTimeout(() => scrollToId(location.hash), 80); }
 
-window.addEventListener('scroll', () => $('header').classList.toggle('scrolled', window.scrollY > 4));
-
-// ------------------ FIREBASE REVIEWS ------------------
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot, limit } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBmJNUtDlMl8LFoK5H8hIVn6QecFm6JJgo",
-  authDomain: "quick-umzug.firebaseapp.com",
-  projectId: "quick-umzug",
-  storageBucket: "quick-umzug.firebasestorage.app",
-  messagingSenderId: "335118579637",
-  appId: "1:335118579637:web:26acbbeb6539b5b1decbfc",
-  measurementId: "G-W42QQ3YHE2"
-};
-
-const appFB = initializeApp(firebaseConfig);
-const db = getFirestore(appFB);
-const reviewsCol = collection(db, 'reviews');
+const header = $('header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 4), {passive: true});
 
 // ------------------ STAR RATING CREATOR ------------------
 function makeStars(container, initial=0, readOnly=false){
@@ -171,12 +157,14 @@ function makeStars(container, initial=0, readOnly=false){
         stars.forEach((s, idx) => s.classList.toggle('active', idx < i));
       });
       svg.addEventListener('click', () => { ratingState.value = i; });
-      container.addEventListener('mouseleave', () => {
-        stars.forEach((s, idx) => s.classList.toggle('active', idx < (ratingState.value || 0)));
-      });
     }
     container.appendChild(svg);
     stars.push(svg);
+  }
+  if(!readOnly){
+    container.onmouseleave = () => {
+      stars.forEach((s, idx) => s.classList.toggle('active', idx < (ratingState.value || 0)));
+    };
   }
 }
 
@@ -186,7 +174,7 @@ makeStars(document.getElementById('ratingStars'));
 // ------------------ RENDER REVIEWS ------------------
 function renderReviews(docs){
   const list = $('#reviewsList');
-  list.innerHTML = '';
+  const items = document.createDocumentFragment();
   let sum = 0;
 
   if(docs.length === 0){
@@ -195,7 +183,7 @@ function renderReviews(docs){
     empty.textContent = (document.documentElement.lang === 'de')
       ? 'Noch keine Bewertungen.'
       : 'No reviews yet.';
-    list.appendChild(empty);
+    items.appendChild(empty);
   } else {
     docs.forEach(d => {
       const r = d.data();
@@ -217,22 +205,75 @@ function renderReviews(docs){
       text.textContent = r.comment || '';
 
       card.append(name, stars, text);
-      list.appendChild(card);
+      items.appendChild(card);
     });
   }
 
+  list.replaceChildren(items);
   const avg = docs.length ? (sum / docs.length) : 0;
   makeStars(document.getElementById('avgStars'), Math.round(avg), true);
   document.getElementById('avgText').textContent = `${avg.toFixed(1)} (${docs.length})`;
 }
 
-const q = query(reviewsCol, orderBy('ts', 'desc'), limit(100));
-onSnapshot(q, (snap) => { renderReviews(snap.docs.slice().reverse()); });
+// ------------------ FIREBASE REVIEWS ------------------
+// Local files are previews. Only the hosted site connects to the review store.
+const onlineSite = location.protocol === 'https:' || location.protocol === 'http:';
+let storePromise;
+async function connectReviews(){
+  const [{initializeApp}, firestore] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js')
+  ]);
+  const firebaseConfig = {
+    apiKey: "AIzaSyBmJNUtDlMl8LFoK5H8hIVn6QecFm6JJgo",
+    authDomain: "quick-umzug.firebaseapp.com",
+    projectId: "quick-umzug",
+    storageBucket: "quick-umzug.firebasestorage.app",
+    messagingSenderId: "335118579637",
+    appId: "1:335118579637:web:26acbbeb6539b5b1decbfc",
+    measurementId: "G-W42QQ3YHE2"
+  };
+  const appFB = initializeApp(firebaseConfig);
+  const db = firestore.getFirestore(appFB);
+  return { firestore, reviewsCol: firestore.collection(db, 'reviews') };
+}
 
+function getStore(){
+  if(!onlineSite) return Promise.reject(new Error('Offline preview'));
+  if(!storePromise) {
+    storePromise = connectReviews().catch(err => {
+      storePromise = null;
+      throw err;
+    });
+  }
+  return storePromise;
+}
+
+let listening = false;
+function watchReviews({firestore, reviewsCol}){
+  if (listening) return;
+  const {query, orderBy, limit, onSnapshot} = firestore;
+  const q = query(reviewsCol, orderBy('ts', 'desc'), limit(100));
+  listening = true;
+  onSnapshot(q, snap => renderReviews(snap.docs.slice().reverse()), err => {
+    listening = false;
+    console.warn('Reviews unavailable:', err.code);
+  });
+}
+function startReviews(){
+  if (onlineSite) getStore().then(watchReviews).catch(() => {
+    console.warn('Reviews unavailable. Navigation and contact links are still active.');
+  });
+}
+startReviews();
+window.addEventListener('online', startReviews);
+// ------------------ END FIREBASE CONNECTION ------------------
+
+let submitting = false;
 const form = document.getElementById('reviewForm');
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  
+  if (submitting) return;
   const name = document.getElementById('name').value.trim();
   const comment = document.getElementById('comment').value.trim();
   const rating = ratingState.value || 0;
@@ -244,7 +285,11 @@ form?.addEventListener('submit', async (e) => {
     return;
   }
 
+  submitting = true;
   try {
+    const store = await getStore();
+    const {firestore:{addDoc, serverTimestamp}, reviewsCol} = store;
+    watchReviews(store);
     await addDoc(reviewsCol, { name, comment, rating, ts: serverTimestamp() });
     ratingState.value = 0;
     form.reset();
@@ -252,5 +297,8 @@ form?.addEventListener('submit', async (e) => {
   } catch(err){
     console.error(err);
     alert('Could not send review. Please try again later.');
+  } finally {
+    submitting = false;
   }
 });
+})();

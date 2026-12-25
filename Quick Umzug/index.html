@@ -4,6 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>QuickUmzug — Umzug & Transport</title>
+    <meta name="description" content="QuickUmzug – Wohnungs- und Hausumzüge, Möbelmontage, Büroumzüge und Entsorgung. Holen Sie sich ein persönliches Angebot per Telefon oder WhatsApp." />
+    <link rel="canonical" href="https://www.quickumzug24.com/" />
+    <link rel="preload" href="image/movers.jpg" as="image" fetchpriority="high" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MovingCompany",
+        "name": "QuickUmzug",
+        "url": "https://www.quickumzug24.com/",
+        "logo": "https://www.quickumzug24.com/image/logo.png",
+        "telephone": "+4917657990309"
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="style.css" />
@@ -118,7 +131,7 @@
           </div>
           <div class="card">
             <img
-              src="image/movers.jpg"
+              src="image/movers.jpg" fetchpriority="high"
               alt="Moving truck and boxes"
             />
           </div>
@@ -187,12 +200,12 @@
           Recent jobs and our protective packing.
         </p>
         <div class="gallery">
-          <img src="image/wsoat.png" alt="Wrapped sofa on a trolley" />
-          <img src="image/lbrfm.png" alt="Labeled boxes ready for moving" />
-          <img src="image/mtowb.png" alt="Moving truck open with boxes" />
-          <img src="image/tcf.png" alt="Team carrying furniture" />
-          <img src="image/pbof.png" alt="Protective blankets on furniture" />
-          <img src="image/dase.png" alt="Dolly and straps equipment" />
+          <img src="image/wsoat.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Wrapped sofa on a trolley" />
+          <img src="image/lbrfm.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Labeled boxes ready for moving" />
+          <img src="image/mtowb.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Moving truck open with boxes" />
+          <img src="image/tcf.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Team carrying furniture" />
+          <img src="image/pbof.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Protective blankets on furniture" />
+          <img src="image/dase.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Dolly and straps equipment" />
         </div>
       </section>
 
@@ -357,10 +370,11 @@
   </nav>
 </footer>
 
-    <script src="script.js" type="module"></script>
+    <script src="script.js" defer></script>
     <script
       type="text/javascript"
-      src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+      src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+      fetchpriority="low"
       async
     ></script>
   </body>
