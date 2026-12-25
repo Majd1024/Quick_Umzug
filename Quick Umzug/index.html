@@ -20,6 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="portal-reviews.css" />
     <link rel="manifest" href="manifest.json" />
     <link rel="shortcut icon" href="image/logo.png" type="image/x-icon" />
     <link
@@ -212,6 +213,49 @@
       <!-- REVIEWS -->
       <section class="container" data-page id="reviews">
         <h2 data-i18n="reviews.title">Customer Reviews</h2>
+        <!-- External review snapshot. Independent of the on-site reviews and submission form. -->
+        <div id="portal-reviews" hidden>
+          <div class="card portal-panel">
+            <div class="portal-intro">
+              <div>
+                <h3 id="portal-heading" data-portal="title"></h3>
+                <div class="portal-period muted" data-portal="period"></div>
+              </div>
+              <button type="button" class="btn portal-open" aria-haspopup="dialog" aria-controls="portal-dialog">
+                <span data-portal="open"></span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="portal-score">
+              <strong><span class="portal-gold" aria-hidden="true">★</span> <span data-portal="average"></span></strong>
+              <span data-portal="count"></span>
+              <span data-portal="recommend"></span>
+            </div>
+            <div class="portal-caption muted" data-portal="latest"></div>
+            <div class="portal-preview"></div>
+            <details class="portal-info">
+              <summary data-portal="about"></summary>
+              <p data-portal="source"></p>
+            </details>
+          </div>
+          <dialog id="portal-dialog" aria-labelledby="portal-title">
+            <div class="portal-toolbar">
+              <div class="portal-intro">
+                <h3 id="portal-title" data-portal="title"></h3>
+                <button type="button" class="icon-btn portal-close" autofocus>
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
+              <div class="portal-filters">
+                <select id="portal-service"></select>
+                <select id="portal-stars"></select>
+              </div>
+              <div class="portal-summary muted" role="status"></div>
+            </div>
+            <div class="portal-results" tabindex="0" role="region" aria-labelledby="portal-title"></div>
+          </dialog>
+          <h3 class="portal-local" data-portal="local"></h3>
+        </div>
+        <!-- End External review snapshot -->
         <p class="muted" data-i18n="reviews.sub">
           Leave your review — it helps others choose with confidence.
         </p>
@@ -371,6 +415,7 @@
 </footer>
 
     <script src="script.js" defer></script>
+    <script src="portal-reviews.js" defer></script>
     <script
       type="text/javascript"
       src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
