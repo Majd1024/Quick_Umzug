@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="ndOBdF7drxux_as9tX9b9vWsfqetlTldurPK86lh_48" />
-    <title>QuickUmzug — Umzug & Transport</title>
-    <meta name="description" content="QuickUmzug – Wohnungs- und Hausumzüge, Möbelmontage, Büroumzüge und Entsorgung. Holen Sie sich ein persönliches Angebot per Telefon oder WhatsApp." />
+    <title>QuickUmzug – Umzugsunternehmen für Wohnungen und Häuser</title>
+    <meta name="description" content="Sie planen einen Wohnungsumzug oder Hausumzug? QuickUmzug übernimmt Verpacken, Transport und Möbelmontage. Angebot per Telefon oder WhatsApp anfragen." />
     <link rel="canonical" href="https://www.quickumzug24.com/" />
     <link rel="preload" href="image/movers.jpg" as="image" fetchpriority="high" />
     <script type="application/ld+json">
@@ -15,7 +15,14 @@
         "name": "QuickUmzug",
         "url": "https://www.quickumzug24.com/",
         "logo": "https://www.quickumzug24.com/image/logo.png",
-        "telephone": "+4917657990309"
+        "telephone": "+4917657990309",
+        "image": "https://www.quickumzug24.com/image/mtowb-1080.webp",
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wohnungs- und Hausumzüge" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Möbelmontage" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Büroumzüge" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Entsorgung und Recycling" } }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +30,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="portal-reviews.css" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="shortcut icon" href="image/logo.png" type="image/x-icon" />
+    <link rel="icon" href="image/logo-192.png" sizes="192x192" type="image/png" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -38,29 +45,29 @@
       <nav class="nav container">
         <a href="#home" class="brand">
           <div class="logo">
-            <img src="image/logo.png" alt="QuickUmzug Logo" />
+            <img src="image/logo-192.png" width="192" height="192" alt="QuickUmzug Logo" />
           </div>
           <span>QuickUmzug</span>
         </a>
         <div class="nav-links">
           <a data-route="#home" class="active" href="#home" data-i18n="nav.home"
-            >Home</a
+            >Start</a
           >
           <a data-route="#services" href="#services" data-i18n="nav.services"
-            >Services</a
+            >Leistungen</a
           >
           <a data-route="#gallery" href="#gallery" data-i18n="nav.gallery"
-            >Gallery</a
+            >Galerie</a
           >
           <a data-route="#reviews" href="#reviews" data-i18n="nav.reviews"
-            >Reviews</a
+            >Bewertungen</a
           >
           <a data-route="#contact" href="#contact" data-i18n="nav.contact"
-            >Contact</a
+            >Kontakt</a
           >
         </div>
         <div class="controls">
-          <a class="icon-btn" title="WhatsApp" aria-label="WhatsAp p" href="https://wa.me/4917657990309" target="_blank" rel="noopener">
+          <a class="icon-btn" title="WhatsApp" aria-label="WhatsApp" href="https://wa.me/4917657990309" target="_blank" rel="noopener">
             <svg viewBox="0 0 32 32" aria-hidden="true">
               <path
                 d="M19.11 17.21c-.27-.13-1.6-.79-1.85-.88-.25-.09-.43-.13-.62.13-.19.27-.71.88-.87 1.06-.16.18-.32.2-.59.07-.27-.13-1.12-.41-2.13-1.31-.79-.7-1.32-1.56-1.48-1.82-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.62-1.5-.85-2.05-.22-.53-.45-.46-.62-.47-.16-.01-.34-.01-.52-.01-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29 0 1.35.98 2.66 1.12 2.84.14.18 1.93 2.95 4.67 4.13.65.28 1.16.45 1.56.58.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.28.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.31z"
@@ -107,13 +114,11 @@
       <section class="container" data-page id="home">
         <div class="hero">
           <div>
-            <!-- <span class="badge" data-i18n="hero.badge">Trusted by 1,000+ Berliners</span> -->
             <h1 data-i18n="hero.title">
-              Stress‑free moving & transport — fast, careful, insured.
+              Stressfreier Umzug &amp; Transport – schnell, sorgfältig, versichert.
             </h1>
             <p class="muted" data-i18n="hero.sub">
-              From studio flats to full houses, we pack, protect, and deliver on
-              time. Get a free quote today.
+              Vom Studio bis zum Haus: Wir verpacken, schützen und liefern pünktlich. Holen Sie sich jetzt ein Angebot.
             </p>
             <div
               style="
@@ -124,38 +129,39 @@
               "
             >
               <a href="#contact" class="btn" data-i18n="cta.quote"
-                >Get a quote</a
+                >Angebot anfragen</a
               >
               <a href="tel:+4917657990309" class="btn" data-i18n="cta.call"
-                >Call now</a
+                >Jetzt anrufen</a
               >
             </div>
           </div>
           <div class="card">
             <img
-              src="image/movers.jpg" fetchpriority="high"
-              alt="Moving truck and boxes"
+              src="image/movers.jpg" width="2560" height="1280" fetchpriority="high"
+              alt="Zwei Umzugshelfer transportieren einen Kühlschrank mit einer Sackkarre"
+              data-alt-en="Two movers transporting a refrigerator with a hand truck"
             />
           </div>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <h3 data-i18n="home.cards.0.t">Professional Crew</h3>
+            <h3 data-i18n="home.cards.0.t">Professionelles Team</h3>
             <p class="muted" data-i18n="home.cards.0.d">
-              Friendly movers trained to protect your furniture and floors.
+              Freundliche UmzugsArbeiter, die Möbel und Böden schützen.
             </p>
           </div>
           <div class="card">
-            <h3 data-i18n="home.cards.1.t">Flat, Fair Pricing</h3>
+            <h3 data-i18n="home.cards.1.t">Faire Festpreise</h3>
             <p class="muted" data-i18n="home.cards.1.d">
-              No surprises. Clear quotes with everything included.
+              Keine Überraschungen. Klare Preise mit allem inklusive.
             </p>
           </div>
           <div class="card">
-            <h3 data-i18n="home.cards.2.t">Fully Insured</h3>
+            <h3 data-i18n="home.cards.2.t">Voll versichert</h3>
             <p class="muted" data-i18n="home.cards.2.d">
-              Your belongings are covered from A to B.
+              Ihre Sachen sind von A bis B abgesichert.
             </p>
           </div>
         </div>
@@ -163,33 +169,33 @@
 
       <!-- SERVICES -->
       <section class="container" data-page id="services">
-        <h2 data-i18n="services.title">Our Services</h2>
+        <h2 data-i18n="services.title">Unsere Leistungen</h2>
         <p class="muted" data-i18n="services.sub">
-          Tailored to your move — choose what you need.
+          Passend zu Ihrem Umzug – wählen Sie, was Sie brauchen.
         </p>
         <div class="grid-2">
           <div class="card">
-            <h3 data-i18n="services.items.0.t">Apartment & House Moves</h3>
+            <h3 data-i18n="services.items.0.t">Wohnungs- &amp; Hausumzüge</h3>
             <p class="muted" data-i18n="services.items.0.d">
-              Packing, loading, transport, unloading — end‑to‑end.
+              Packen, Laden, Transport, Entladen – alles aus einer Hand.
             </p>
           </div>
           <div class="card">
-            <h3 data-i18n="services.items.1.t">Furniture Assembly</h3>
+            <h3 data-i18n="services.items.1.t">Möbelmontage</h3>
             <p class="muted" data-i18n="services.items.1.d">
-              IKEA pros. We bring tools and protect floors.
+              Wir bringen Werkzeug mit und schützen die Böden.
             </p>
           </div>
           <div class="card">
-            <h3 data-i18n="services.items.2.t">Office Relocation</h3>
+            <h3 data-i18n="services.items.2.t">Büroumzug</h3>
             <p class="muted" data-i18n="services.items.2.d">
-              Minimal downtime, careful handling of electronics.
+              Minimale Ausfallzeit, sorgfältiger Umgang mit Elektronik.
             </p>
           </div>
           <div class="card">
-            <h3 data-i18n="services.items.3.t">Disposal & Recycling</h3>
+            <h3 data-i18n="services.items.3.t">Entsorgung &amp; Recycling</h3>
             <p class="muted" data-i18n="services.items.3.d">
-              Old furniture removal with proper recycling.
+              Altmöbel fachgerecht entsorgen lassen.
             </p>
           </div>
         </div>
@@ -197,23 +203,59 @@
 
       <!-- GALLERY -->
       <section class="container" data-page id="gallery">
-        <h2 data-i18n="gallery.title">Gallery</h2>
+        <h2 data-i18n="gallery.title">Galerie</h2>
         <p class="muted" data-i18n="gallery.sub">
-          Recent jobs and our protective packing.
+          Aktuelle Einsätze und unser Schutzverpacken.
         </p>
         <div class="gallery">
-          <img src="image/wsoat.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Wrapped sofa on a trolley" />
-          <img src="image/lbrfm.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Labeled boxes ready for moving" />
-          <img src="image/mtowb.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Moving truck open with boxes" />
-          <img src="image/tcf.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Team carrying furniture" />
-          <img src="image/pbof.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Protective blankets on furniture" />
-          <img src="image/dase.webp" loading="lazy" decoding="async" fetchpriority="low" alt="Dolly and straps equipment" />
+          <img
+            src="image/wsoat-1080.webp"
+            srcset="image/wsoat-576.webp 576w, image/wsoat-1080.webp 1080w"
+            sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) calc((100vw - 72px) / 3), 343px"
+            width="1080" height="720" loading="lazy" decoding="async" fetchpriority="low"
+            alt="In Folie gewickeltes Sofa auf einem Möbelroller" data-alt-en="Wrapped sofa on a moving dolly"
+          />
+          <img
+            src="image/lbrfm-1080.webp"
+            srcset="image/lbrfm-576.webp 576w, image/lbrfm-1080.webp 1080w"
+            sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) calc((100vw - 72px) / 3), 343px"
+            width="1080" height="720" loading="lazy" decoding="async" fetchpriority="low"
+            alt="Beschriftete Umzugskartons vor dem Transport" data-alt-en="Labeled boxes ready for moving"
+          />
+          <img
+            src="image/mtowb-1080.webp"
+            srcset="image/mtowb-576.webp 576w, image/mtowb-1080.webp 1080w"
+            sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) calc((100vw - 72px) / 3), 343px"
+            width="1080" height="720" loading="lazy" decoding="async" fetchpriority="low"
+            alt="Geöffneter QuickUmzug-Transporter mit gesicherter Ladung" data-alt-en="Open QuickUmzug moving truck with secured cargo"
+          />
+          <img
+            src="image/tcf-1080.webp"
+            srcset="image/tcf-576.webp 576w, image/tcf-1080.webp 1080w"
+            sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) calc((100vw - 72px) / 3), 343px"
+            width="1080" height="720" loading="lazy" decoding="async" fetchpriority="low"
+            alt="Zwei Umzugshelfer tragen eine Holzkommode durch den Hauseingang" data-alt-en="Two movers carrying a wooden dresser through the entrance"
+          />
+          <img
+            src="image/pbof-1080.webp"
+            srcset="image/pbof-576.webp 576w, image/pbof-1080.webp 1080w"
+            sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) calc((100vw - 72px) / 3), 343px"
+            width="1080" height="720" loading="lazy" decoding="async" fetchpriority="low"
+            alt="Mit Umzugsdecken und Gurten geschütztes Möbelstück" data-alt-en="Furniture protected with moving blankets and straps"
+          />
+          <img
+            src="image/dase-1080.webp"
+            srcset="image/dase-576.webp 576w, image/dase-1080.webp 1080w"
+            sizes="(max-width: 900px) calc(50vw - 30px), (max-width: 1100px) calc((100vw - 72px) / 3), 343px"
+            width="1080" height="720" loading="lazy" decoding="async" fetchpriority="low"
+            alt="Sackkarre, Spanngurte und Umzugsdecken im Transporter" data-alt-en="Hand truck, straps and moving blankets in the van"
+          />
         </div>
       </section>
 
       <!-- REVIEWS -->
       <section class="container" data-page id="reviews">
-        <h2 data-i18n="reviews.title">Customer Reviews</h2>
+        <h2 data-i18n="reviews.title">Kundenbewertungen</h2>
         <!-- External review snapshot. Independent of the on-site reviews and submission form. -->
         <div id="portal-reviews" hidden>
           <div class="card portal-panel">
@@ -258,7 +300,7 @@
         </div>
         <!-- End External review snapshot -->
         <p class="muted" data-i18n="reviews.sub">
-          Leave your review — it helps others choose with confidence.
+          Teilen Sie Ihre Erfahrung – das hilft anderen bei der Wahl.
         </p>
 
         <div class="card" style="margin-bottom: 16px">
@@ -270,7 +312,7 @@
               flex-wrap: wrap;
             "
           >
-            <strong data-i18n="reviews.avg">Average rating</strong>
+            <strong data-i18n="reviews.avg">Durchschnittsbewertung</strong>
             <div id="avgStars" class="stars" aria-hidden="true"></div>
             <span id="avgText" class="muted">0.0 (0)</span>
           </div>
@@ -279,7 +321,7 @@
         <div class="grid-2">
           <form id="reviewForm" class="card" autocomplete="on">
             <label for="name"
-              ><span data-i18n="form.name">Your name</span></label
+              ><span data-i18n="form.name">Ihr Name</span></label
             >
             <input
               id="name"
@@ -300,7 +342,7 @@
             />
             <div>
               <div style="margin-bottom: 6px" data-i18n="form.rating">
-                Your rating
+                Ihre Bewertung
               </div>
               <div
                 id="ratingStars"
@@ -310,7 +352,7 @@
               ></div>
             </div>
             <label for="comment" style="margin-top: 12px"
-              ><span data-i18n="form.comment">Comment</span></label
+              ><span data-i18n="form.comment">Kommentar</span></label
             >
             <textarea
               id="comment"
@@ -345,7 +387,7 @@
             </label>
 
             <button class="btn" type="submit" data-i18n="form.submit">
-              Submit review
+              Bewertung senden
             </button>
           </form>
           <div id="reviewsList" class="grid-3"></div>
@@ -354,15 +396,15 @@
 
       <!-- CONTACT -->
       <section class="container" data-page id="contact">
-        <h2 data-i18n="contact.title">Contact</h2>
+        <h2 data-i18n="contact.title">Kontakt</h2>
         <p class="muted" data-i18n="contact.sub">
-          Quick quote? Send us photos on WhatsApp or call us now.
+          Schnelles Angebot? Senden Sie uns Fotos per WhatsApp oder rufen Sie an.
         </p>
         <div class="grid-2">
           <div class="card">
             <h3 data-i18n="contact.whatsapp.t">WhatsApp</h3>
             <p class="muted" data-i18n="contact.whatsapp.d">
-              Message us with your moving list and photos.
+              Schicken Sie uns Ihre Umzugsliste und Fotos.
             </p>
             <a
               class="btn"
@@ -370,19 +412,19 @@
               target="_blank"
               rel="noopener"
               data-i18n="contact.whatsapp.btn"
-              >Chat on WhatsApp</a
+              >Auf WhatsApp chatten</a
             >
           </div>
           <div class="card">
-            <h3 data-i18n="contact.phone.t">Phone</h3>
+            <h3 data-i18n="contact.phone.t">Telefon</h3>
             <p class="muted" data-i18n="contact.phone.d">
-              We speak English & German.
+              Wir sprechen Deutsch &amp; Englisch.
             </p>
             <a
               class="btn"
               href="tel:+4917657990309"
               data-i18n="contact.phone.btn"
-              >Call +49 176 5799 0309</a
+              >Anrufen: +49 176 5799 0309</a
             >
           </div>
         </div>
@@ -390,7 +432,7 @@
     </main>
 
     <div class="floating-whatsapp">
-  <a href="https://wa.me/4917657990309" target="_blank" rel="noopener">
+  <a href="https://wa.me/4917657990309" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M19.11 17.21c-.27-.13-1.6-.79-1.85-.88-.25-.09-.43-.13-.62.13-.19.27-.71.88-.87 1.06-.16.18-.32.2-.59.07-.27-.13-1.12-.41-2.13-1.31-.79-.7-1.32-1.56-1.48-1.82-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.62-1.5-.85-2.05-.22-.53-.45-.46-.62-.47-.16-.01-.34-.01-.52-.01-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29 0 1.35.98 2.66 1.12 2.84.14.18 1.93 2.95 4.67 4.13.65.28 1.16.45 1.56.58.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.28.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.31z"/>
       <path d="M14.56 3C8.25 3 3.12 8.13 3.12 14.44c0 2.55.83 4.91 2.23 6.83L3 29l7.93-2.29c1.86 1.02 4 1.6 6.27 1.6 6.31 0 11.44-5.13 11.44-11.44C28.64 8.13 23.5 3 17.2 3h-2.64zm0 2.13h2.64c5.13 0 9.31 4.18 9.31 9.31s-4.18 9.31-9.31 9.31c-2.05 0-3.94-.68-5.47-1.83l-.78-.57-4.7 1.36 1.35-4.57-.6-.82a9.27 9.27 0 01-1.9-5.98c0-5.13 4.18-9.31 9.31-9.31z"/>

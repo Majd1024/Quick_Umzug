@@ -7,11 +7,10 @@ const $ = (sel, ctx=document) => ctx.querySelector(sel);           // Select sin
 const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel)); // Select multiple elements
 
 // ------------------ MULTILINGUAL TEXT (i18n DICTIONARY) ------------------
-// Contains translation keys and values for English (en) and German (de)
+// The HTML contains the German copy, so it is available before JavaScript loads.
 const dict = {
   en:{
     'nav.home':'Home','nav.services':'Services','nav.gallery':'Gallery','nav.reviews':'Reviews','nav.contact':'Contact',
-    'hero.badge':'Trusted by 1,000+ Berliners',
     'hero.title':'Stress-free moving & transport — fast, careful, insured.',
     'hero.sub':'From studio flats to full houses, we pack, protect, and deliver on time. Get a free quote today.',
     'cta.quote':'Get a quote','cta.call':'Call now',
@@ -31,28 +30,7 @@ const dict = {
     'contact.phone.t':'Phone','contact.phone.d':'We speak English & German.','contact.phone.btn':'Call +49 176 5799 0309',
     'footer.rights':'All rights reserved.'
   },
-  de:{
-    'nav.home':'Start','nav.services':'Leistungen','nav.gallery':'Galerie','nav.reviews':'Bewertungen','nav.contact':'Kontakt',
-    'hero.badge':'Vertraut von über 1.000 Berliner:innen',
-    'hero.title':'Stressfreier Umzug & Transport – schnell, sorgfältig, versichert.',
-    'hero.sub':'Vom Studio bis zum Haus: Wir verpacken, schützen und liefern pünktlich. Holen Sie sich jetzt ein Angebot.',
-    'cta.quote':'Angebot anfragen','cta.call':'Jetzt anrufen',
-    'home.cards.0.t':'Professionelles Team','home.cards.0.d':'Freundliche UmzugsArbeiter, die Möbel und Böden schützen.',
-    'home.cards.1.t':'Faire Festpreise','home.cards.1.d':'Keine Überraschungen. Klare Preise mit allem inklusive.',
-    'home.cards.2.t':'Voll versichert','home.cards.2.d':'Ihre Sachen sind von A bis B abgesichert.',
-    'services.title':'Unsere Leistungen','services.sub':'Passend zu Ihrem Umzug – wählen Sie, was Sie brauchen.',
-    'services.items.0.t':'Wohnungs- & Hausumzüge','services.items.0.d':'Packen, Laden, Transport, Entladen – alles aus einer Hand.',
-    'services.items.1.t':'Möbelmontage','services.items.1.d':'Wir bringen Werkzeug mit und schützen die Böden.',
-    'services.items.2.t':'Büroumzug','services.items.2.d':'Minimale Ausfallzeit, sorgfältiger Umgang mit Elektronik.',
-    'services.items.3.t':'Entsorgung & Recycling','services.items.3.d':'Altmöbel fachgerecht entsorgen lassen.',
-    'gallery.title':'Galerie','gallery.sub':'Aktuelle Einsätze und unser Schutzverpacken.',
-    'reviews.title':'Kundenbewertungen','reviews.sub':'Teilen Sie Ihre Erfahrung – das hilft anderen bei der Wahl.','reviews.avg':'Durchschnittsbewertung',
-    'form.name':'Ihr Name','form.rating':'Ihre Bewertung','form.comment':'Kommentar','form.submit':'Bewertung senden',
-    'contact.title':'Kontakt','contact.sub':'Schnelles Angebot? Senden Sie uns Fotos per WhatsApp oder rufen Sie an.',
-    'contact.whatsapp.t':'WhatsApp','contact.whatsapp.d':'Schicken Sie uns Ihre Umzugsliste und Fotos.','contact.whatsapp.btn':'Auf WhatsApp chatten',
-    'contact.phone.t':'Telefon','contact.phone.d':'Wir sprechen Deutsch & Englisch.','contact.phone.btn':'Anrufen: +49 176 5799 0309',
-    'footer.rights':'Alle Rechte vorbehalten.'
-  }
+  de: Object.fromEntries($$('[data-i18n]').map(el => [el.dataset.i18n, el.textContent.trim()]))
 };
 
 
@@ -68,10 +46,14 @@ const state = {
 };
 
 // ------------------ LANGUAGE HANDLER ------------------
-// Updates all elements with [data-i18n] using the chosen dictionary
+const localizedImages = $$('img[data-alt-en]').map(img => ({
+  img, de: img.alt, en: img.dataset.altEn
+}));
+
 function applyLang(lang){
   state.lang = lang;
-  document.documentElement.lang = (lang === 'de' ? 'de' : 'en');
+  document.documentElement.lang = lang;
+  for (const image of localizedImages) image.img.alt = image[lang];
   
   $$('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
@@ -127,7 +109,6 @@ $('#themeBtn')?.addEventListener('click', () => applyTheme(state.theme === 'dark
 // ------------------ INITIALIZATION ------------------
 $('#year').textContent = new Date().getFullYear();
 applyTheme(state.theme);
-applyLang('de'); // Always load German on startup
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
   if (!savedTheme()) {
