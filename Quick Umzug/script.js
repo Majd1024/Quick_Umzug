@@ -6,88 +6,40 @@
 const $ = (sel, ctx=document) => ctx.querySelector(sel);           // Select single element
 const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel)); // Select multiple elements
 
-// ------------------ MULTILINGUAL TEXT (i18n DICTIONARY) ------------------
-// The HTML contains the German copy, so it is available before JavaScript loads.
-const dict = {
-  en:{
-    'nav.home':'Home','nav.services':'Services','nav.gallery':'Gallery','nav.reviews':'Reviews','nav.contact':'Contact',
-    'hero.title':'Stress-free moving & transport — fast, careful, insured.',
-    'hero.sub':'From studio flats to full houses, we pack, protect, and deliver on time. Get a free quote today.',
-    'cta.quote':'Get a quote','cta.call':'Call now',
-    'home.cards.0.t':'Professional Crew','home.cards.0.d':'Friendly workers trained to protect your furniture and floors.',
-    'home.cards.1.t':'Flat, Fair Pricing','home.cards.1.d':'No surprises. Clear prices with everything included.',
-    'home.cards.2.t':'Fully Insured','home.cards.2.d':'Your belongings are covered from A to B.',
-    'services.title':'Our Services','services.sub':'Tailored to your move — choose what you need.',
-    'services.items.0.t':'Apartment & House Moves','services.items.0.d':'Packing, loading, transport, unloading — end-to-end.',
-    'services.items.1.t':'Furniture Assembly','services.items.1.d':' We bring tools and protect floors.',
-    'services.items.2.t':'Office Relocation','services.items.2.d':'Minimal downtime, careful handling of electronics.',
-    'services.items.3.t':'Disposal & Recycling','services.items.3.d':'Old furniture removal with proper recycling.',
-    'gallery.title':'Gallery','gallery.sub':'Recent jobs and our protective packing.',
-    'reviews.title':'Customer Reviews','reviews.sub':'Leave your review — it helps others choose with confidence.','reviews.avg':'Average rating',
-    'form.name':'Your name','form.rating':'Your rating','form.comment':'Comment','form.submit':'Submit review',
-    'contact.title':'Contact','contact.sub':'Quick quote? Send us photos on WhatsApp or call us now.',
-    'contact.whatsapp.t':'WhatsApp','contact.whatsapp.d':'Message us with your moving list and photos.','contact.whatsapp.btn':'Chat on WhatsApp',
-    'contact.phone.t':'Phone','contact.phone.d':'We speak English & German.','contact.phone.btn':'Call +49 176 5799 0309',
-    'footer.rights':'All rights reserved.'
-  },
-  de: Object.fromEntries($$('[data-i18n]').map(el => [el.dataset.i18n, el.textContent.trim()]))
-};
-
-
-// ------------------ APP STATE ------------------
-// Always start in German
+// Both languages are complete HTML pages, reachable even without JavaScript.
+const german = document.documentElement.lang === 'de';
+const label = (de, en) => german ? de : en;
 function savedTheme(){
   try { return localStorage.getItem('theme'); }
   catch { return null; }
 }
-const state = {
-  lang: 'de',
-  theme: savedTheme() || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-};
-
-// ------------------ LANGUAGE HANDLER ------------------
-const localizedImages = $$('img[data-alt-en]').map(img => ({
-  img, de: img.alt, en: img.dataset.altEn
-}));
-
-function applyLang(lang){
-  state.lang = lang;
-  document.documentElement.lang = lang;
-  for (const image of localizedImages) image.img.alt = image[lang];
-  
-  $$('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    const t = (dict[lang] || {})[k];
-    if(typeof t !== 'undefined') el.textContent = t;
-  });
-}
 
 // ------------------ THEME HANDLER ------------------
 function applyTheme(theme){
-  state.theme = theme;
   try { if (savedTheme() !== theme) localStorage.setItem('theme', theme); }
   catch { /* Continue without storage in private browsers. */ }
   document.documentElement.classList.toggle('light', theme === 'light');
 }
 
-$$('[data-page]').forEach(s => { s.hidden = false; s.removeAttribute('hidden'); });
+// Use native anchor navigation, including the quote link and history navigation.
+const header = $('header');
+const setHeaderHeight = () => {
+  const offset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+  document.documentElement.style.setProperty('--header-height', offset + 'px');
+};
+setHeaderHeight();
+if ('ResizeObserver' in window) new ResizeObserver(setHeaderHeight).observe(header);
+else window.addEventListener('resize', setHeaderHeight);
 
-// ------------------ SMOOTH SCROLL NAVIGATION ------------------
-function scrollToId(id){
-  const el = document.getElementById(id.slice(1)); if(!el) return;
-  const h = $('header')?.offsetHeight || 0;
-  const y = el.getBoundingClientRect().top + window.scrollY - h - 6;
-  window.scrollTo({ top: y, behavior: 'smooth' });
+// Keep the current section when changing languages. No form data goes in the URL.
+const languageLink = $('#langBtn');
+const otherPage = languageLink.getAttribute('href');
+function updateLanguageLink(){
+  const section = document.getElementById(location.hash.slice(1));
+  languageLink.href = otherPage + (section?.matches('[data-page], #planning') ? location.hash : '');
 }
-
-$$('.nav-links a[href^="#"]').forEach(a => {
-  a.addEventListener('click', (e) => {
-    e.preventDefault();
-    const id = a.getAttribute('href');
-    scrollToId(id);
-    try { history.replaceState(null, '', id); } catch { /* Local file preview. */ }
-  }, { passive: false });
-});
+updateLanguageLink();
+window.addEventListener('hashchange', updateLanguageLink);
 
 const links = $$('.nav-links a');
 if ('IntersectionObserver' in window) {
@@ -102,13 +54,9 @@ const io = new IntersectionObserver((ents) => {
 $$('[data-page]').forEach(sec => io.observe(sec));
 }
 
-// ------------------ BUTTON EVENTS ------------------
-$('#langBtn')?.addEventListener('click', () => applyLang(state.lang === 'en' ? 'de' : 'en'));
-$('#themeBtn')?.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
-
 // ------------------ INITIALIZATION ------------------
 $('#year').textContent = new Date().getFullYear();
-applyTheme(state.theme);
+applyTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark');
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
   if (!savedTheme()) {
@@ -116,41 +64,42 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e =
   }
 });
 
-if(location.hash){ setTimeout(() => scrollToId(location.hash), 80); }
-
-const header = $('header');
 window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 4), {passive: true});
 
-// ------------------ STAR RATING CREATOR ------------------
+// Native radio controls work with touch, keyboard and assistive technology.
 function makeStars(container, initial=0, readOnly=false){
-  if(!container) return;
-  container.innerHTML = '';
-  const n = 5; const stars = [];
-
-  for(let i=1; i<=n; i++){
+  const stars = [];
+  const paint = n => stars.forEach((star, i) => star.classList.toggle('active', i < n));
+  container.replaceChildren();
+  for(let i=1; i<=5; i++){
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
-    svg.style.width = '22px'; svg.style.height = '22px';
+    svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = '<path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>';
-    if(initial >= i) svg.classList.add('active');
-    if(!readOnly){
-      svg.addEventListener('mouseenter', () => {
-        stars.forEach((s, idx) => s.classList.toggle('active', idx < i));
-      });
-      svg.addEventListener('click', () => { ratingState.value = i; });
-    }
-    container.appendChild(svg);
     stars.push(svg);
+    if (readOnly) {
+      container.appendChild(svg);
+      continue;
+    }
+    const option = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'rating';
+    radio.value = String(i);
+    radio.required = true;
+    const unit = i === 1 ? label('Stern', 'star') : label('Sterne', 'stars');
+    radio.setAttribute('aria-label', i + ' ' + unit);
+    radio.addEventListener('change', () => paint(i));
+    option.addEventListener('mouseenter', () => paint(i));
+    option.append(radio, svg);
+    container.appendChild(option);
   }
-  if(!readOnly){
-    container.onmouseleave = () => {
-      stars.forEach((s, idx) => s.classList.toggle('active', idx < (ratingState.value || 0)));
-    };
+  paint(initial);
+  if (!readOnly) {
+    container.onmouseleave = () => paint(Number($('input:checked', container)?.value || 0));
   }
 }
-
-const ratingState = { value: 0 };
-makeStars(document.getElementById('ratingStars'));
+makeStars($('#ratingStars'));
 
 // ------------------ RENDER REVIEWS ------------------
 function renderReviews(docs){
@@ -179,6 +128,8 @@ function renderReviews(docs){
 
       const stars = document.createElement('div');
       stars.className = 'stars';
+      stars.setAttribute('role', 'img');
+      stars.setAttribute('aria-label', (r.rating || 0) + label(' von 5 Sternen', ' out of 5 stars'));
       makeStars(stars, r.rating || 0, true);
 
       const text = document.createElement('p');
@@ -192,8 +143,9 @@ function renderReviews(docs){
 
   list.replaceChildren(items);
   const avg = docs.length ? (sum / docs.length) : 0;
-  makeStars(document.getElementById('avgStars'), Math.round(avg), true);
-  document.getElementById('avgText').textContent = `${avg.toFixed(1)} (${docs.length})`;
+  makeStars($('#avgStars'), Math.round(avg), true);
+  const number = avg.toLocaleString(german ? 'de-DE' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  $('#avgText').textContent = docs.length ? number + ' / 5 (' + docs.length + ')' : '—';
 }
 
 // ------------------ FIREBASE REVIEWS ------------------
@@ -238,26 +190,40 @@ function watchReviews({firestore, reviewsCol}){
   listening = true;
   onSnapshot(q, snap => renderReviews(snap.docs.slice().reverse()), err => {
     listening = false;
+    unavailable();
     console.warn('Reviews unavailable:', err.code);
   });
 }
-function startReviews(){
-  if (onlineSite) getStore().then(watchReviews).catch(() => {
-    console.warn('Reviews unavailable. Navigation and contact links are still active.');
-  });
+function unavailable(){
+  $('#avgText').textContent = label('Zurzeit nicht verfügbar', 'Currently unavailable');
 }
-startReviews();
-window.addEventListener('online', startReviews);
+let requested = false;
+function startReviews(){
+  requested = true;
+  if (!onlineSite) { unavailable(); return; }
+  getStore().then(watchReviews).catch(unavailable);
+}
+// Load Firestore near the review form, or immediately on a direct request.
+if ('IntersectionObserver' in window) {
+  const whenNear = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    whenNear.disconnect();
+    startReviews();
+  }, {rootMargin:'500px 0px'});
+  whenNear.observe($('#reviewForm'));
+} else startReviews();
+window.addEventListener('online', () => { if (requested) startReviews(); });
 // ------------------ END FIREBASE CONNECTION ------------------
 
 let submitting = false;
 const form = document.getElementById('reviewForm');
-form?.addEventListener('submit', async (e) => {
+const submitButton = $('button[type="submit"]', form);
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (submitting) return;
   const name = document.getElementById('name').value.trim();
   const comment = document.getElementById('comment').value.trim();
-  const rating = ratingState.value || 0;
+  const rating = Number(form.elements.rating.value);
 
   if(!name || !comment || rating === 0){
     alert(document.documentElement.lang === 'de'
@@ -267,19 +233,21 @@ form?.addEventListener('submit', async (e) => {
   }
 
   submitting = true;
+  submitButton.disabled = true;
   try {
     const store = await getStore();
     const {firestore:{addDoc, serverTimestamp}, reviewsCol} = store;
     watchReviews(store);
     await addDoc(reviewsCol, { name, comment, rating, ts: serverTimestamp() });
-    ratingState.value = 0;
     form.reset();
     makeStars(document.getElementById('ratingStars'));
   } catch(err){
     console.error(err);
-    alert('Could not send review. Please try again later.');
+    alert(label('Bewertung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.', 'Could not send review. Please try again later.'));
   } finally {
     submitting = false;
+    submitButton.disabled = false;
   }
 });
+submitButton.disabled = false;
 })();

@@ -1,3 +1,12 @@
+/* Inter, licensed under the SIL OFL in fonts/inter-license.txt. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
 :root {
   --bg: #211317;
   --card: #321b22;
@@ -17,7 +26,7 @@
   --card: #fffaf2;
   --card-soft: #f5e7e2;
   --text: #32171f;
-  --muted: #725d63;
+  --muted: #604b52;
   --brand: #9d3f54;
   --brand-dark: #743043;
   --brand-2: #c98291;
@@ -37,6 +46,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height, 140px) + 10px);
 }
 
 /* BODY */
@@ -46,8 +56,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.5;
-  touch-action: pan-y;
-  overflow-x: hidden;
+  overflow-wrap: anywhere;
 }
 
 /* FIXED BACKGROUND IMAGE LAYER */
@@ -55,7 +64,7 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url("image/movers.jpg");
+  background-image: url("image/movers-1600.webp");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center top;
@@ -70,8 +79,8 @@ body::before {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(38, 16, 23, 0.54),
-    rgba(25, 10, 15, 0.64)
+    rgba(38, 16, 23, 0.79),
+    rgba(25, 10, 15, 0.84)
   );
   pointer-events: none;
   z-index: -1;
@@ -80,8 +89,8 @@ body::before {
 :root.light body::before {
   background: linear-gradient(
     180deg,
-    rgba(255, 249, 240, 0.38),
-    rgba(93, 47, 60, 0.22)
+    rgba(255, 249, 240, 0.84),
+    rgba(250, 239, 230, 0.82)
   );
 }
 
@@ -119,7 +128,7 @@ header.scrolled {
 
 .nav {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   padding: 9px 16px;
@@ -151,6 +160,8 @@ header.scrolled {
   display: flex;
   gap: 8px;
   justify-self: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .nav-links a {
@@ -228,7 +239,7 @@ header.scrolled {
 /* HERO / SECTIONS / CARDS */
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 24px;
   align-items: center;
   padding: 32px 16px 24px;
@@ -237,6 +248,7 @@ header.scrolled {
 
 .hero h1 {
   font-size: clamp(30px, 3.3vw, 46px);
+  text-wrap: balance;
   line-height: 1.08;
   margin: 0 0 14px;
   color: #fffaf1;
@@ -303,13 +315,13 @@ header.scrolled {
 
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -332,7 +344,7 @@ h2 {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -345,7 +357,6 @@ h2 {
 .stars {
   display: inline-flex;
   gap: 2px;
-  cursor: pointer;
 }
 
 .stars svg {
@@ -355,14 +366,36 @@ h2 {
   transition: fill 0.2s ease, transform 0.2s ease;
 }
 
-.stars svg:hover {
-  fill: var(--brand-2);
-  transform: scale(1.08);
+#ratingStars label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 40px;
+  min-height: 42px;
 }
 
-.stars svg.active {
-  fill: gold;
+#ratingStars input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
 }
+#ratingStars svg { width: 27px; height: 27px; }
+#ratingStars input:focus-visible + svg { outline: 2px solid currentColor; }
+#ratingStars svg:not(.active) { fill: transparent; stroke: var(--muted); stroke-width: 1.5; }
+.stars svg.active { fill: #ffcd56; }
+.light .stars svg.active { fill: #955006; }
+.review-columns { align-items: start; }
+.review-list { display: grid; gap: 14px; min-width: 0; }
+#reviewForm input, #reviewForm textarea { font: inherit; }
+#reviewForm input::placeholder, #reviewForm textarea::placeholder { color: var(--muted); opacity: 1; }
+#reviewForm label[for="comment"] { display: block; }
+#reviewForm button { font: inherit; }
+#reviewForm button:disabled { cursor: wait; }
 
 .review {
   padding: 14px;
@@ -385,6 +418,21 @@ footer {
 }
 
 /* ---------- RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  body::after { background-image: url("image/movers-960.webp"); }
+}
+@media (max-width: 1080px) {
+  .nav {
+    grid-template-columns: auto auto;
+    grid-template-areas: "brand controls" "links links";
+    row-gap: 8px;
+    justify-content: space-between;
+  }
+  .brand { grid-area: brand; }
+  .controls { grid-area: controls; justify-content: end; }
+  .nav-links { grid-area: links; }
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -427,7 +475,7 @@ footer {
   }
 
   .nav {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "brand"
       "links"
@@ -453,7 +501,7 @@ footer {
   .nav-links a {
     flex: 0 1 auto;
     font-size: 12px;
-    padding: 6px 10px;
+    padding: 6px clamp(4px, 1.45vw, 10px);
     border-radius: 7px;
     white-space: nowrap;
   }
@@ -479,7 +527,7 @@ footer {
   }
 
   .hero {
-    padding-top: 22px;
+    padding: 10px 0 20px;
   }
 
   .hero > div:last-child {
@@ -496,20 +544,11 @@ footer {
 }
 
 /* WHATSAPP BUTTON */
-.icon-btn[title="WhatsApp"] {
-  color: #25d366;
-}
-
-.icon-btn[title="WhatsApp"]:hover {
-  background: color-mix(in srgb, #25d366 20%, var(--card));
-}
-
-/* CALL BUTTON */
-.icon-btn[title="Call"] {
+.icon-btn[href^="tel:"] {
   color: #f1d7dc;
 }
 
-.icon-btn[title="Call"]:hover {
+.icon-btn[href^="tel:"]:hover {
   background: color-mix(in srgb, var(--brand) 35%, var(--card));
 }
 
@@ -531,7 +570,7 @@ footer {
 }
 
 .trustpilot-btn:hover {
-  background: #00b67a;
+  background: #006447;
   border-color: #00b67a;
   color: #fff;
   transform: translateY(-2px);
@@ -556,7 +595,7 @@ html:not(.light) .trustpilot-btn {
 }
 
 html:not(.light) .trustpilot-btn:hover {
-  background: #00b67a;
+  background: #006447;
   color: #fff;
   border-color: #00b67a;
 }
@@ -619,10 +658,76 @@ html:not(.light) .trustpilot-btn:hover {
 }
 
 .privacy-consent a {
-  color: var(--brand-2);
+  color: var(--text);
   text-decoration: underline;
 }
 
 .privacy-consent a:hover {
   text-decoration-thickness: 2px;
+}
+/* Avoid overlaying the enquiry links or the text when space is limited. */
+.controls .icon-btn[title="WhatsApp"] { color: white; background: #086d40; }
+.controls .icon-btn[title="WhatsApp"]:hover { background: #055a34; }
+.controls .icon-btn[title="WhatsApp"] svg { width: 25px; height: 25px; }
+.light .icon-btn[href^="tel:"] { color: var(--brand-dark); }
+.floating-whatsapp svg {
+  background: #086d40;
+  fill: white;
+  padding: 6px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.floating-whatsapp { padding: 4px; z-index: 45; }
+@media (max-width: 1370px) {
+  /* The sticky header already carries the WhatsApp link at these widths. */
+  .floating-whatsapp { display: none; }
+}
+@media (max-width: 600px) {
+  .container:not(.nav) { padding: 18px 16px; }
+  .nav { gap: 6px; }
+  .nav-links { gap: 3px; }
+  .nav-links a { min-height: 34px; display: inline-flex; align-items: center; }
+  .controls a { min-height: 40px; }
+  .controls .icon-btn { width: 40px; }
+  .hero { gap: 18px; }
+  .hero .btn { padding-inline: 10px; }
+  .hero > div:last-child { padding: 9px; }
+  .btn { max-width: 100%; }
+  #contact .btn { padding: 10px; font-size: .94rem; }
+  .brand .logo { height: 32px; width: 32px; }
+  .gallery { gap: 10px; }
+}
+@media (max-width: 365px) {
+  .nav-links a { padding-inline: 3px; font-size: 11.5px; }
+  .hero .btn { font-size: .9rem; }
+  #contact .btn { font-size: .87rem; padding-inline: 8px; }
+}
+@media (max-height: 460px) {
+  header { position: static; }
+  .floating-whatsapp { display: flex; right: 6px; bottom: 6px; left: auto; top: auto; transform: none; }
+  .floating-whatsapp span { display: none; }
+  .floating-whatsapp svg { width: 40px; height: 40px; }
+  .container:not(.nav) { padding-right: 58px; }
+}
+.nav .controls a { justify-content: center; }
+.btn { line-height: 1.5; }
+.highlights h2, .card h3 { font-size: 1.145rem; margin-block: 0 .45rem; line-height: 1.35; }
+.card > p { margin: 0; }
+.card > p + a { margin-top: 14px; }
+section > .muted { margin: 0 0 16px; }
+.move-planning { margin-top: 18px; }
+.move-planning details { border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); }
+.move-planning summary { font-weight: 600; cursor: pointer; padding: 12px 0; }
+.move-planning details p { margin: 0 0 16px; max-width: 78ch; color: var(--muted); }
+.move-planning details:last-child:not([open]) summary { padding-bottom: 0; }
+footer a { display: inline-block; padding-block: 6px; text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .card:hover, .btn:hover, .nav-links a.active { transform: none; }
 }
