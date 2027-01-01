@@ -1,0 +1,49 @@
+/* Shared additions for the service directory, guides and quotation form. */
+.seo-page .seo-content{padding-top:18px}
+.seo-page .seo-nav .logo img{width:100%;height:100%;object-fit:contain}
+.seo-crumb{font-size:.875rem;line-height:1.55;color:var(--muted);padding:0 16px}
+.seo-crumb a,.seo-list h3 a,.seo-article a,.seo-home-links a,.seo-form p a{text-decoration:underline;text-underline-offset:3px}
+.seo-hero img{display:block;width:100%;height:auto;object-fit:cover}
+.seo-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0;align-items:center}
+.seo-actions .btn,.seo-form .btn{min-height:44px;font:inherit;font-weight:600;justify-content:center;text-align:center}
+.seo-actions .secondary{background:var(--card);color:var(--text)}
+.seo-section{padding:16px 16px 24px}
+.seo-section h2{margin:0 0 16px}
+.seo-intro h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:12px 0 18px;font-weight:800}
+.seo-intro p{max-width:75ch}
+.seo-article{padding:24px}
+.seo-article h2:not(:first-child){margin-top:24px}
+.seo-article p+p{margin-top:14px}
+.seo-article ol{padding-left:24px}
+.seo-article li+li{margin-top:8px}
+.seo-cta{margin-bottom:16px}
+.seo-cta p{max-width:75ch}
+.seo-home-links{columns:2;column-gap:28px;padding-left:22px;margin:15px 0}
+.seo-home-links li{break-inside:avoid;padding:5px 0}
+.seo-footer a{display:inline-block;padding:6px 0;text-decoration:underline}
+.seo-form{display:grid;gap:18px;padding:24px}
+.seo-form[hidden]{display:none}
+.seo-form fieldset{margin:0;min-width:0;padding:16px;border:1px solid var(--brand-2);border-radius:12px}
+.seo-form legend{font-weight:700;padding:0 7px}
+.seo-form label{display:grid;gap:7px;min-width:0;font-size:.95rem;font-weight:600}
+.seo-form input:not([type=checkbox]),.seo-form select,.seo-form textarea{width:100%;min-width:0;font:inherit;font-weight:400;background:var(--bg);color:var(--text);border:1px solid var(--brand-2);border-radius:9px;padding:12px;min-height:46px;color-scheme:dark}
+:root.light .seo-form input:not([type=checkbox]),:root.light .seo-form select,:root.light .seo-form textarea{color-scheme:light}
+.seo-form input:focus-visible,.seo-form select:focus-visible,.seo-form textarea:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.seo-form .seo-checks{display:grid;gap:8px}
+.seo-form .seo-checks label{display:flex;align-items:center;gap:10px;min-height:44px}
+.seo-checks input{width:20px;height:20px;accent-color:var(--brand)}
+.seo-form textarea{resize:vertical}
+.seo-form button{justify-self:start}
+@media(max-width:600px){
+  .seo-crumb{padding-inline:0}
+  .seo-section{padding:12px 0 20px}
+  .seo-page .seo-hero{padding-inline:0}
+  .seo-home-links{columns:1}
+  .seo-form,.seo-article{padding:16px}
+  .seo-form fieldset{padding:12px}
+  .seo-form .grid-2 {grid-template-columns:1fr}
+  .seo-nav .brand{gap:5px;font-size:.85rem}
+  .seo-nav .controls{gap:5px}
+  .seo-nav .controls .icon-btn{width:36px;font-size:.85rem}
+  .seo-nav .controls .btn{padding-inline:9px}
+}
