@@ -47,3 +47,4 @@
   .seo-nav .controls .icon-btn{width:36px;font-size:.85rem}
   .seo-nav .controls .btn{padding-inline:9px}
 }
+#volume-result{font-size:1.15rem;font-weight:700}#volume-rows{display:grid;gap:12px}#volume-rows [data-remove]{margin-top:12px}#volume-calc{padding:0}#volume-calc textarea{width:100%;resize:vertical}
