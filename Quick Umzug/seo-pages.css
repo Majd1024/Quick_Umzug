@@ -2,7 +2,7 @@
 .seo-page .seo-content{padding-top:18px}
 .seo-page .seo-nav .logo img{width:100%;height:100%;object-fit:contain}
 .seo-crumb{font-size:.875rem;line-height:1.55;color:var(--muted);padding:0 16px}
-.seo-crumb a,.seo-list h3 a,.seo-article a,.seo-home-links a,.seo-form p a{text-decoration:underline;text-underline-offset:3px}
+.seo-text-link,.seo-crumb a,.seo-list h3 a,.seo-article a,.seo-home-links a,.seo-form p a{text-decoration:underline;text-underline-offset:3px}
 .seo-hero img{display:block;width:100%;height:auto;object-fit:cover}
 .seo-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0;align-items:center}
 .seo-actions .btn,.seo-form .btn{min-height:44px;font:inherit;font-weight:600;justify-content:center;text-align:center}
@@ -35,6 +35,7 @@
 .seo-form textarea{resize:vertical}
 .seo-form button{justify-self:start}
 @media(max-width:600px){
+  .hero h1.long-title{font-size:clamp(1.375rem,8vw,1.875rem)}
   .seo-crumb{padding-inline:0}
   .seo-section{padding:12px 0 20px}
   .seo-page .seo-hero{padding-inline:0}
